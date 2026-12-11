@@ -53,6 +53,9 @@
     "test:wpt": "mocha test/web-platform-tests/run-wpts.js",
     "bench": "node benchmark/runner.js",
     "bench:compare": "node benchmark/compare.js",
+    "verify:prerender": "bash task-verify/run-checks.sh",
+    "verify:prerender-bench": "node --expose-gc task-verify/prerender-bench.js --strict",
+    "verify:prerender-css": "node --expose-gc task-verify/prerender-css-cache.js --strict",
     "wpt:init": "git submodule update --init --recursive",
     "wpt:reset": "rm -rf ./test/web-platform-tests/tests && npm run wpt:init",
     "wpt:update": "git submodule update --init --recursive --remote && cd test/web-platform-tests/tests && python wpt.py manifest --path ../wpt-manifest.json"
